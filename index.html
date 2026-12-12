@@ -1,174 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css?family=Indie+Flower" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Amatic+SC" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>HBD Sayang</title>
 </head>
 
 <body>
-    <audio controls autoplay loop>
-      <source src="music.mp3" type="audio/mpeg">
-    </audio>
-    <div class="card">
-        <div class="imgBox">
-            <div class="bark"></div>
-            <img src="https://i.ibb.co.com/ymx02khN/cover.png">
-        </div>
-        <div class="details">
-            <h4 class="color1">Widya Ika Juliana</h4>
-            <h4 class="color2">(HAPPY BIRTHDAY)</h4>
-            <p>Dear Wijul,</p>
-            <p>Although my calendar tell me</p>
-            <p>that today I have to tell you</p>
-            <p>how much i love you.</p>
-            <p>It's your birthday, </p>
-            <p>but I'm the one who should be</p>
-            <p>celebrating the most.</p>
+    <div class="scene">
+        <div class="book" id="book">
 
-            <p>Happy level-up day,</p>
-            <p class="text-right">Sweetheart!</p>
-            <p class="text-right">Dep</p>
-        </div>
+            <!-- Halaman kanan (terlihat setelah sampul dibuka) -->
+            <div class="page-right">
+                <img src="kanan.png" alt="Halaman kanan">
+            </div>
+
+            <!-- Sampul: depan = cover, belakang = halaman kiri -->
+            <div class="cover">
+                <div class="face front">
+                    <img src="https://i.ibb.co.com/Zp9Dj2P4/Chat-GPT-Image-Jul-11-2026-01-02-38-PM.png" alt="Sampul">
+                </div>
+                <div class="face back">
+                    <img src="kiri.jpeg" alt="Halaman kiri">
+                </div>
+            </div>
+
         </div>
     </div>
-    <script src="script.js"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css?family=Indie+Flower');
-        @import url('https://fonts.googleapis.com/css?family=Amatic+SC');
-        
-        body {
-        	font-family: 'Indie Flower', cursive !important;
-        	background-image: url('https://i.ibb.co.com/wZ89rDMN/bg.png');
-            background-position: center center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            background-size: cover;
-            width: 100%;
-            height: 100vh;
-        	margin: 0px;
-        	padding: 0px;
-        }
-        
-        ::selection {
-        	background: transparent;
-        }
-        
-        h4 {
-        	font-size: 26px;
-        	line-height: 1px;
-        	font-family: 'Amatic SC', cursive !important;
-        }
-        
-        .color1{color:#1BBC9B}/*MOUNTAIN MEADOW*/
-        .color2{color:#C0392B/*TALL POPPY*/}
-        
-        
-        .card {
-        	color: #013243; /*SHERPA BLUE*/
-        	position: absolute;
-        	top: 50%;
-        	left: 50%;
-        	width: 300px;
-        	height: 400px;
-        	background: #e0e1dc;
-        	transform-style: preserve-3d;
-        	transform: translate(-50%,-50%) perspective(2000px);
-        	box-shadow: inset 300px 0 50px rgba(0,0,0,.5), 20px 0 60px rgba(0,0,0,.5);
-        	transition: 1s;
-        }
-        
-        .card:hover {
-        	transform: translate(-50%,-50%) perspective(2000px) rotate(15deg) scale(1.2);
-        	box-shadow: inset 20px 0 50px rgba(0,0,0,.5), 0 10px 100px rgba(0,0,0,.5);
-        }
-        
-        .card:before {
-        	content:'';
-        	position: absolute;
-        	top: -5px;
-        	left: 0;
-        	width: 100%;
-        	height: 5px;
-        	background: #BAC1BA;
-        	transform-origin: bottom;
-        	transform: skewX(-45deg);
-        }
-        
-        .card:after {
-        	content: '';
-        	position: absolute;
-        	top: 0;
-        	right: -5px;
-        	width: 5px;
-        	height: 100%;
-        	background: #92A29C;
-        	transform-origin: left;
-        	transform: skewY(-45deg);
-        }
-        
-        .card .imgBox {
-        	width: 100%;
-        	height: 100%;
-        	position: relative;
-        	transform-origin: left;
-        	transition: .7s;
-        }
-        
-        .card .bark {
-        	position: absolute;
-        	background: #e0e1dc;
-        	width: 100%;
-        	height: 100%;
-        	opacity: 0;
-        	transition: .7s;
-        }
-        
-        .card .imgBox img {
-        	min-width: 250px;
-        	max-height: 400px;
-        }
-        
-        .card:hover .imgBox {
-        	transform: rotateY(-135deg);
-        }
-        
-        .card:hover .bark {
-        	opacity: 1;
-        	transition: .6s;
-          box-shadow: 300px 200px 100px rgba(0, 0, 0, .4) inset;
-        }
-        
-        .card .details {
-        	position: absolute;
-        	top: 0;
-        	left: 0;
-        	box-sizing: border-box;
-        	padding: 0 0 0 10px;
-        	z-index: -1;
-        	margin-top: 70px;
-        }
-        
-        .card .details p {
-        	font-size: 15px;
-        	line-height: 5px;
-        	transform: rotate(-10deg);
-        	padding: 0 0 0 20px;
-        }
-        
-        .card .details h4 {
-        	text-align: center;
-        }
-        
-        .text-right {
-        	text-align: right;
-        }
-    </style>
+
+    <script>
+        // Untuk layar sentuh (HP): ketuk untuk buka / tutup
+        const book = document.getElementById('book');
+        book.addEventListener('click', () => book.classList.toggle('open'));
+    </script>
 </body>
 
 </html>
